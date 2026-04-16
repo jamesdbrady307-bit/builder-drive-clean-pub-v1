@@ -2,28 +2,58 @@
   "expo": {
     "name": "builder-drive-clean",
     "slug": "builder-drive-clean",
+    "scheme": [
+      "builderdriveclean"
+    ],
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#05070c"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.anonymous.builderdriveclean",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#05070c"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ],
+      "package": "com.anonymous.builderdriveclean"
     },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow Builder Drive to use your location for live route maps and drive telemetry."
+        }
+      ]
+    ],
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "mapboxPublicToken": "",
+      "supabaseUrl": "",
+      "supabasePublishableKey": "",
+      "mapboxSearchBaseUrl": "https://api.mapbox.com/search/searchbox/v1",
+      "mapboxDirectionsBaseUrl": "https://api.mapbox.com/directions/v5/mapbox",
+      "eas": {
+        "projectId": "8305d613-d79d-428a-aead-b2f555df3c1d"
+      }
     }
   }
 }

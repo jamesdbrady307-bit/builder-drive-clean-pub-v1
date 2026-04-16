@@ -1,0 +1,656 @@
+export const STORAGE_KEY = 'builder-drive-state-v2';
+
+export const TAB_SCREENS = ['home', 'explore', 'routes', 'achievements', 'history'];
+
+export const DEFAULT_APP_PREFERENCES = {
+  themeMode: 'dark',
+  signatureGlow: true,
+  routeLabels: true,
+  routePulse: true,
+  cinematicMotion: true,
+  notifications: false,
+  achievementAlerts: true,
+  darkModeVariant: 'midnight',
+  telemetryDensity: 'standard',
+  mapFollowMode: 'follow',
+  units: 'miles',
+  defaultLandingTab: 'home',
+  demoMode: false,
+  greetingStyle: 'friendly',
+  plannerOverlayIntensity: 'balanced',
+  scenicImageryIntensity: 'balanced',
+  speedometerStyle: 'performance',
+  showNearbyRouteHints: true,
+  showPois: true,
+  poiCategoryMode: 'scenic',
+  mapTheme: 'full-dark',
+  weeklyGoalMiles: 50,
+  monthlyScenicRoutesGoal: 4,
+  longestRouteGoalMiles: 90,
+  averageSpeedGoalMph: 42,
+  driveStreakGoalDays: 7,
+  fuelGoalGallons: 16,
+  drivingTimeGoalHours: 6,
+  achievementTargetCount: 8,
+  destinationDiscoveryGoal: 5,
+  scenicPriority: 64,
+  roadPreference: 52,
+  avoidHighways: false,
+  elevationPreference: 54,
+  landscapePreference: 'vineyard',
+  twistyRoadPreference: 60,
+  suggestGasStops: true,
+  suggestCoffeeStops: true,
+  speedHudPosition: 'bottom-left',
+  telemetryUpdateIntervalSeconds: 2,
+  liveAveragingSensitivity: 62,
+  speedSmoothing: 58,
+  etaRefreshSeconds: 45,
+  accentGlowColor: 'blue',
+  themeIntensity: 58,
+  glassBlurStrength: 52,
+  animationIntensity: 64,
+  minimalMode: false,
+  dashboardDensity: 'standard',
+  bottomSheetDefaultHeight: 'preview',
+  routeDiscoveryRadiusMiles: 20,
+  profileImageUri: '',
+  showDisplayInitials: true,
+  showCreatorBranding: true,
+  confirmationEmailPreference: 'essential',
+};
+
+export const DEFAULT_USER_PROGRESS = {
+  drives: [],
+  favoriteRouteIds: [],
+  savedRouteIds: [],
+  recentlyViewedRouteIds: [],
+  recentStartupRouteIds: [],
+  plannedRouteIds: [],
+  recentDestinationEntries: [],
+  routeProgression: {
+    unlockedLaneIds: [],
+    localAnchorArea: null,
+    localAnchorState: null,
+    lastProgressByLaneId: {},
+    qualifyingRouteIdsByLaneId: {},
+    lastUnlockedAtByLaneId: {},
+  },
+};
+
+export const DEFAULT_ACHIEVEMENT_STORE = {
+  unlockedAtById: {},
+  progressById: {},
+  currentValueById: {},
+  revealedSecretIds: [],
+  lastSyncedAt: null,
+};
+
+export const DEFAULT_PLACE_SEARCH_STORE = {
+  provider: 'mapbox-search-box',
+  sessionToken: null,
+  selectedPlaceId: null,
+  selectedPlaceSource: null,
+  nearbyCategory: null,
+  lastQuery: '',
+  lastResolvedAt: null,
+};
+
+export const DEFAULT_POI_STORE = {
+  selectedCategoryId: 'all',
+  selectedPoiId: null,
+  nearbyResults: [],
+  routeResults: [],
+  lastFetchedAt: null,
+};
+
+export const DEFAULT_SAVED_DESTINATIONS_STORE = {
+  destinations: [],
+};
+
+export const DEFAULT_CUSTOM_ROUTES_STORE = {
+  routes: [],
+  activeRecording: null,
+};
+
+export const DEFAULT_WEEKLY_DRIVER_SCORE_STORE = {
+  historyByWeekKey: {},
+};
+
+export const DEFAULT_RECENT_SEARCHES_STORE = {
+  items: [],
+};
+
+export const DEFAULT_PLANNER_PREVIEW = {
+  mode: 'map',
+  selectedRouteId: null,
+  visibleFilters: ['scenic', 'track', 'featured'],
+  showFilters: false,
+};
+
+export const DEFAULT_ROUTE_LIBRARY_STATE = {
+  scope: 'regional',
+  filter: 'all',
+  sort: 'recommended',
+  state: 'all',
+  area: 'all',
+  category: 'all',
+  driveStyle: 'all',
+  difficulty: 'all',
+  length: 'all',
+  regionCollection: 'all',
+};
+
+export const POPULAR_PLACE_CATEGORIES = [
+  { id: 'coffee', label: 'Coffee', query: 'coffee', canonicalId: 'coffee', icon: 'CF' },
+  { id: 'gas', label: 'Gas', query: 'gas station', canonicalId: 'gas_station', icon: 'GS' },
+  { id: 'food', label: 'Food', query: 'restaurant', canonicalId: 'restaurant', icon: 'FD' },
+  { id: 'parking', label: 'Parking', query: 'parking', canonicalId: 'parking', icon: 'PK' },
+  { id: 'scenic', label: 'Scenic', query: 'scenic overlook', canonicalId: 'scenic_lookout', icon: 'OV' },
+  { id: 'charger', label: 'Charger', query: 'EV charger', canonicalId: 'charging_station', icon: 'EV' },
+];
+
+export const PRESET_DESTINATION_LABELS = [
+  { id: 'home', label: 'Home', icon: 'HM' },
+  { id: 'work', label: 'Work', icon: 'WK' },
+  { id: 'church', label: 'Church', icon: 'CH' },
+  { id: 'gym', label: 'Gym', icon: 'GY' },
+  { id: 'favorite-start', label: 'Route Start', icon: 'RT' },
+  { id: 'custom', label: 'Custom', icon: 'ST' },
+];
+
+export const ROUTE_PRESENTATION = {
+  napa: {
+    difficulty: 'Moderate',
+    elevationFeet: 820,
+    scenicTags: ['Sunrise', 'Vineyards', 'Sweepers'],
+    regionCollection: 'Wine Country',
+    recommendation: 'Best with cool air and early light over Silverado.',
+    imageUri: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80',
+    atmosphereLabel: 'Sunrise vineyards',
+  },
+  marin: {
+    difficulty: 'Advanced',
+    elevationFeet: 1280,
+    scenicTags: ['Redwoods', 'Ridge', 'Forest'],
+    regionCollection: 'Marin Highlands',
+    recommendation: 'A rewarding technical loop when you want rhythm and elevation.',
+    imageUri: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1400&q=80',
+    atmosphereLabel: 'Redwood ascent',
+  },
+  bodega: {
+    difficulty: 'Moderate',
+    elevationFeet: 460,
+    scenicTags: ['Coastal', 'Blue Hour', 'Open'],
+    regionCollection: 'Sonoma Coast',
+    recommendation: 'Ideal for moody coastal runs and wide-open evening pace.',
+    imageUri: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80',
+    atmosphereLabel: 'Coastal blue hour',
+  },
+  berryessa: {
+    difficulty: 'Advanced',
+    elevationFeet: 1520,
+    scenicTags: ['Lake', 'Reservoir', 'Canyon'],
+    regionCollection: 'Berryessa Basin',
+    recommendation: 'A longer reservoir drive with rolling shoreline and canyon tempo.',
+    imageUri: 'https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1400&q=80',
+    atmosphereLabel: 'Reservoir canyon',
+  },
+  sonoma: {
+    difficulty: 'Easy',
+    elevationFeet: 640,
+    scenicTags: ['Golden Hour', 'Valley', 'Cruise'],
+    regionCollection: 'Sonoma Valley',
+    recommendation: 'A calmer wine-country cruise when you want scenery over intensity.',
+    imageUri: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=80',
+    atmosphereLabel: 'Golden valley light',
+  },
+  mttam: {
+    difficulty: 'Expert',
+    elevationFeet: 1710,
+    scenicTags: ['Mountain', 'Switchbacks', 'Vista'],
+    regionCollection: 'Mt. Tam',
+    recommendation: 'A premium mountain loop with panoramic payoff and tighter lines.',
+    imageUri: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80',
+    atmosphereLabel: 'Misty ridgeline',
+  },
+  raceway: {
+    difficulty: 'Track',
+    elevationFeet: 320,
+    scenicTags: ['Circuit', 'Performance', 'Telemetry'],
+    regionCollection: 'Sears Point',
+    recommendation: 'Focused for short performance sessions and telemetry milestones.',
+    imageUri: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=80',
+    atmosphereLabel: 'Performance circuit',
+  },
+};
+
+export const MAP_THEME_OPTIONS = [
+  { id: 'full-dark', label: 'Full Dark' },
+  { id: 'dark-scenic', label: 'Dark Scenic' },
+  { id: 'dark-contrast', label: 'Dark Contrast' },
+  { id: 'full-light', label: 'Full Light' },
+  { id: 'light-guidance', label: 'Light Guidance' },
+];
+
+export const POI_CATEGORY_MODES = [
+  { id: 'scenic', label: 'Scenic' },
+  { id: 'stops', label: 'Stops' },
+  { id: 'all', label: 'All' },
+];
+
+export const POINTS_OF_INTEREST = [
+  {
+    id: 'poi-napa-overlook',
+    name: 'Silverado Overlook',
+    category: 'scenic overlook',
+    coordinate: { latitude: 38.4637, longitude: -122.4211 },
+    routeId: 'napa',
+    shortDescription: 'Early light over the valley with vineyard rows stretching north.',
+    iconType: 'overlook',
+    priority: 3,
+    scenicScore: 96,
+  },
+  {
+    id: 'poi-napa-coffee',
+    name: 'Oak Knoll Coffee Stop',
+    category: 'coffee stop',
+    coordinate: { latitude: 38.3014, longitude: -122.2898 },
+    routeId: 'napa',
+    shortDescription: 'Quick espresso stop before climbing into the sunrise loop.',
+    iconType: 'coffee',
+    priority: 2,
+    scenicScore: 58,
+  },
+  {
+    id: 'poi-marin-vista',
+    name: 'Ridge Vista Turnout',
+    category: 'viewpoint',
+    coordinate: { latitude: 37.9235, longitude: -122.5969 },
+    routeId: 'marin',
+    shortDescription: 'Forest break with a clear ridgeline view toward the bay.',
+    iconType: 'viewpoint',
+    priority: 3,
+    scenicScore: 94,
+  },
+  {
+    id: 'poi-marin-parking',
+    name: 'Pantoll Parking',
+    category: 'parking area',
+    coordinate: { latitude: 37.9232, longitude: -122.5962 },
+    routeId: 'marin',
+    shortDescription: 'Easy pull-off for a short stretch or photo stop.',
+    iconType: 'parking',
+    priority: 1,
+    scenicScore: 42,
+  },
+  {
+    id: 'poi-bodega-cliff',
+    name: 'Coastal Cliff Pullout',
+    category: 'photo spot',
+    coordinate: { latitude: 38.4493, longitude: -123.1163 },
+    routeId: 'bodega',
+    shortDescription: 'Open-ocean photo stop with a low, moody coastal horizon.',
+    iconType: 'photo',
+    priority: 3,
+    scenicScore: 98,
+  },
+  {
+    id: 'poi-bodega-food',
+    name: 'Harbor Food Stop',
+    category: 'food stop',
+    coordinate: { latitude: 38.3331, longitude: -123.0474 },
+    routeId: 'bodega',
+    shortDescription: 'Compact harbor-side stop for coffee, chowder, or a quick reset.',
+    iconType: 'food',
+    priority: 2,
+    scenicScore: 61,
+  },
+  {
+    id: 'poi-berryessa-lookout',
+    name: 'Berryessa Lake View',
+    category: 'viewpoint',
+    coordinate: { latitude: 38.5414, longitude: -122.1912 },
+    routeId: 'berryessa',
+    shortDescription: 'Reservoir overlook with long sightlines across the water.',
+    iconType: 'viewpoint',
+    priority: 3,
+    scenicScore: 91,
+  },
+  {
+    id: 'poi-berryessa-gas',
+    name: 'Berryessa Fuel',
+    category: 'gas station',
+    coordinate: { latitude: 38.5098, longitude: -122.1079 },
+    routeId: 'berryessa',
+    shortDescription: 'Reliable fuel point before the long return leg.',
+    iconType: 'gas',
+    priority: 1,
+    scenicScore: 28,
+  },
+  {
+    id: 'poi-sonoma-golden',
+    name: 'Valley Golden Pullout',
+    category: 'scenic overlook',
+    coordinate: { latitude: 38.4016, longitude: -122.5008 },
+    routeId: 'sonoma',
+    shortDescription: 'Warm late-day valley light with calmer sweepers nearby.',
+    iconType: 'overlook',
+    priority: 3,
+    scenicScore: 88,
+  },
+  {
+    id: 'poi-sonoma-rest',
+    name: 'Sonoma Rest Garden',
+    category: 'rest stop',
+    coordinate: { latitude: 38.4097, longitude: -122.5461 },
+    routeId: 'sonoma',
+    shortDescription: 'Quiet place to pause before rejoining the cruise.',
+    iconType: 'rest',
+    priority: 1,
+    scenicScore: 37,
+  },
+  {
+    id: 'poi-sonoma-restaurant',
+    name: 'Valley Supper House',
+    category: 'restaurant',
+    coordinate: { latitude: 38.2957, longitude: -122.4586 },
+    routeId: 'sonoma',
+    shortDescription: 'Warm dining stop near the valley cruise start.',
+    iconType: 'food',
+    priority: 1,
+    scenicScore: 44,
+  },
+  {
+    id: 'poi-napa-hotel',
+    name: 'Carneros Stay',
+    category: 'hotel',
+    coordinate: { latitude: 38.2874, longitude: -122.2798 },
+    routeId: 'napa',
+    shortDescription: 'Overnight stay option close to early morning loop access.',
+    iconType: 'hotel',
+    priority: 1,
+    scenicScore: 40,
+  },
+  {
+    id: 'poi-marin-park',
+    name: 'Redwood Park Gate',
+    category: 'park',
+    coordinate: { latitude: 37.9114, longitude: -122.5912 },
+    routeId: 'marin',
+    shortDescription: 'Trailhead park access right off the ridgeline route.',
+    iconType: 'viewpoint',
+    priority: 2,
+    scenicScore: 73,
+  },
+  {
+    id: 'poi-berryessa-charger',
+    name: 'Lakeview Charger',
+    category: 'charger',
+    coordinate: { latitude: 38.5039, longitude: -122.1821 },
+    routeId: 'berryessa',
+    shortDescription: 'Fast charging stop before the long reservoir return.',
+    iconType: 'charger',
+    priority: 1,
+    scenicScore: 30,
+  },
+  {
+    id: 'poi-bodega-landmark',
+    name: 'Harbor Landmark',
+    category: 'landmark',
+    coordinate: { latitude: 38.3339, longitude: -123.0488 },
+    routeId: 'bodega',
+    shortDescription: 'Historic harbor stop with strong coastal character.',
+    iconType: 'photo',
+    priority: 2,
+    scenicScore: 69,
+  },
+  {
+    id: 'poi-raceway-service',
+    name: 'Trackside Service',
+    category: 'repair / service',
+    coordinate: { latitude: 38.1593, longitude: -122.4559 },
+    routeId: 'raceway',
+    shortDescription: 'Performance support and service point near the paddock.',
+    iconType: 'service',
+    priority: 1,
+    scenicScore: 26,
+  },
+  {
+    id: 'poi-sonoma-grocery',
+    name: 'Valley Market',
+    category: 'grocery',
+    coordinate: { latitude: 38.2948, longitude: -122.4597 },
+    routeId: 'sonoma',
+    shortDescription: 'Quick essentials stop before a longer scenic cruise.',
+    iconType: 'food',
+    priority: 1,
+    scenicScore: 24,
+  },
+  {
+    id: 'poi-marin-shopping',
+    name: 'Ridge Village Shops',
+    category: 'shopping',
+    coordinate: { latitude: 37.9056, longitude: -122.5442 },
+    routeId: 'marin',
+    shortDescription: 'Small shopping cluster near the Marin loop entry.',
+    iconType: 'parking',
+    priority: 1,
+    scenicScore: 18,
+  },
+  {
+    id: 'poi-mttam-ridge',
+    name: 'Misty Ridge Vista',
+    category: 'viewpoint',
+    coordinate: { latitude: 37.8604, longitude: -122.6672 },
+    routeId: 'mttam',
+    shortDescription: 'High ridgeline turnout with dramatic fog and ocean air.',
+    iconType: 'viewpoint',
+    priority: 3,
+    scenicScore: 99,
+  },
+  {
+    id: 'poi-mttam-checkpoint',
+    name: 'Panoramic Checkpoint',
+    category: 'checkpoint',
+    coordinate: { latitude: 37.8622, longitude: -122.5899 },
+    routeId: 'mttam',
+    shortDescription: 'Mid-loop checkpoint where the route changes tempo.',
+    iconType: 'checkpoint',
+    priority: 2,
+    scenicScore: 74,
+  },
+  {
+    id: 'poi-raceway-paddock',
+    name: 'Performance Paddock',
+    category: 'start point',
+    coordinate: { latitude: 38.160584, longitude: -122.454919 },
+    routeId: 'raceway',
+    shortDescription: 'Track staging area for shorter sessions and telemetry checks.',
+    iconType: 'start',
+    priority: 2,
+    scenicScore: 46,
+  },
+  {
+    id: 'poi-raceway-finish',
+    name: 'Main Straight Finish',
+    category: 'finish point',
+    coordinate: { latitude: 38.1625, longitude: -122.4527 },
+    routeId: 'raceway',
+    shortDescription: 'Main straight finish marker for circuit completion pacing.',
+    iconType: 'finish',
+    priority: 2,
+    scenicScore: 51,
+  },
+];
+
+const createAchievementDefinition = ({
+  visibility = 'visible',
+  mysteryLabel = 'Hidden Achievement',
+  mysteryGoal = 'Keep driving to reveal this unlock.',
+  ...definition
+}) => ({
+  visibility,
+  mysteryLabel,
+  mysteryGoal,
+  ...definition,
+});
+
+export const ACHIEVEMENT_DEFINITIONS = [
+  createAchievementDefinition({ id: 'first-mile', name: 'First Mile', category: 'Distance', target: 1, metric: 'totalMiles', accent: '#60a5fa', ringLabel: 'Miles', goal: 'Complete your first mile.' }),
+  createAchievementDefinition({ id: 'warm-start', name: 'Warm Start', category: 'Distance', target: 10, metric: 'totalMiles', accent: '#38bdf8', ringLabel: 'Miles', goal: 'Drive 10 total miles.' }),
+  createAchievementDefinition({ id: 'road-builder', name: 'Road Builder', category: 'Distance', target: 50, metric: 'totalMiles', accent: '#22d3ee', ringLabel: 'Miles', goal: 'Drive 50 total miles.' }),
+  createAchievementDefinition({ id: 'hundred-club', name: 'Hundred Club', category: 'Distance', target: 100, metric: 'totalMiles', accent: '#22c55e', ringLabel: 'Miles', goal: 'Drive 100 total miles.' }),
+  createAchievementDefinition({ id: 'open-road', name: 'Open Road', category: 'Distance', target: 250, metric: 'totalMiles', accent: '#16a34a', ringLabel: 'Miles', goal: 'Drive 250 total miles.' }),
+  createAchievementDefinition({ id: 'grand-tour', name: 'Grand Tour', category: 'Distance', target: 500, metric: 'totalMiles', accent: '#a855f7', ringLabel: 'Miles', goal: 'Drive 500 total miles.' }),
+  createAchievementDefinition({ id: 'thousand-line', name: 'Thousand Line', category: 'Distance', target: 1000, metric: 'totalMiles', accent: '#ec4899', ringLabel: 'Miles', goal: 'Drive 1,000 total miles.' }),
+  createAchievementDefinition({ id: 'endless-blue', name: 'Endless Blue', category: 'Distance', target: 5000, metric: 'totalMiles', accent: '#7c3aed', ringLabel: 'Miles', goal: 'Drive 5,000 total miles.', visibility: 'hidden', mysteryGoal: 'A long-form distance milestone waits deeper in the archive.' }),
+
+  createAchievementDefinition({ id: 'first-session', name: 'First Session', category: 'Drive Count', target: 1, metric: 'completedDrives', accent: '#3b82f6', ringLabel: 'Drive', goal: 'Complete your first drive.' }),
+  createAchievementDefinition({ id: 'five-runs', name: 'Five Runs', category: 'Drive Count', target: 5, metric: 'completedDrives', accent: '#38bdf8', ringLabel: 'Drive', goal: 'Complete 5 drives.', visibility: 'hidden', mysteryGoal: 'A small consistency marker is waiting to surface.' }),
+  createAchievementDefinition({ id: 'weekend-driver', name: 'Weekend Driver', category: 'Drive Count', target: 10, metric: 'completedDrives', accent: '#f59e0b', ringLabel: 'Drive', goal: 'Complete 10 drives.' }),
+  createAchievementDefinition({ id: 'daily-motion', name: 'Daily Motion', category: 'Drive Count', target: 25, metric: 'completedDrives', accent: '#f97316', ringLabel: 'Drive', goal: 'Complete 25 drives.' }),
+  createAchievementDefinition({ id: 'road-habit', name: 'Road Habit', category: 'Drive Count', target: 50, metric: 'completedDrives', accent: '#a855f7', ringLabel: 'Drive', goal: 'Complete 50 drives.', visibility: 'hidden', mysteryGoal: 'The archive rewards sustained driving rhythm over time.' }),
+  createAchievementDefinition({ id: 'route-collector', name: 'Route Collector', category: 'Drive Count', target: 100, metric: 'completedDrives', accent: '#c084fc', ringLabel: 'Drive', goal: 'Complete 100 drives.' }),
+
+  createAchievementDefinition({ id: 'two-day-rhythm', name: 'Two-Day Rhythm', category: 'Streak', target: 2, metric: 'streak', accent: '#8b5cf6', ringLabel: 'Streak', goal: 'Drive 2 days in a row.' }),
+  createAchievementDefinition({ id: 'consistent-driver', name: 'Consistent Driver', category: 'Streak', target: 3, metric: 'streak', accent: '#a855f7', ringLabel: 'Streak', goal: 'Drive 3 days in a row.' }),
+  createAchievementDefinition({ id: 'seven-day-streak', name: 'Seven-Day Streak', category: 'Streak', target: 7, metric: 'streak', accent: '#c084fc', ringLabel: 'Streak', goal: 'Drive 7 days in a row.' }),
+  createAchievementDefinition({ id: 'iron-rhythm', name: 'Iron Rhythm', category: 'Streak', target: 14, metric: 'streak', accent: '#ec4899', ringLabel: 'Streak', goal: 'Drive 14 days in a row.' }),
+  createAchievementDefinition({ id: 'builder-discipline', name: 'Builder Discipline', category: 'Streak', target: 30, metric: 'streak', accent: '#f472b6', ringLabel: 'Streak', goal: 'Drive 30 days in a row.' }),
+
+  createAchievementDefinition({ id: 'first-scenic', name: 'First Scenic', category: 'Scenic Routes', target: 1, metric: 'scenicRoutesCompleted', accent: '#f59e0b', ringLabel: 'Scenic', goal: 'Complete your first scenic route.' }),
+  createAchievementDefinition({ id: 'scenic-habit', name: 'Scenic Habit', category: 'Scenic Routes', target: 5, metric: 'scenicRoutesCompleted', accent: '#f97316', ringLabel: 'Scenic', goal: 'Complete 5 scenic routes.', visibility: 'hidden', mysteryGoal: 'A scenic rhythm unlock waits behind repeated route runs.' }),
+  createAchievementDefinition({ id: 'vista-hunter', name: 'Vista Hunter', category: 'Scenic Routes', target: 10, metric: 'scenicRoutesCompleted', accent: '#22d3ee', ringLabel: 'Scenic', goal: 'Complete 10 scenic routes.' }),
+  createAchievementDefinition({ id: 'golden-drive', name: 'Golden Drive', category: 'Scenic Routes', target: 25, metric: 'scenicRoutesCompleted', accent: '#fbbf24', ringLabel: 'Scenic', goal: 'Complete 25 scenic routes.' }),
+
+  createAchievementDefinition({ id: 'new-ground', name: 'New Ground', category: 'Exploration', target: 1, metric: 'uniqueRegionsCompleted', accent: '#22c55e', ringLabel: 'Area', goal: 'Complete a drive in a new area.' }),
+  createAchievementDefinition({ id: 'wanderer', name: 'Wanderer', category: 'Exploration', target: 3, metric: 'uniqueRegionsCompleted', accent: '#10b981', ringLabel: 'Area', goal: 'Unlock 3 different areas.', visibility: 'hidden', mysteryGoal: 'A wandering unlock will reveal itself after enough new territory.' }),
+  createAchievementDefinition({ id: 'regional-explorer', name: 'Regional Explorer', category: 'Exploration', target: 5, metric: 'uniqueRegionsCompleted', accent: '#06b6d4', ringLabel: 'Area', goal: 'Unlock 5 different areas.' }),
+  createAchievementDefinition({ id: 'map-opener', name: 'Map Opener', category: 'Exploration', target: 10, metric: 'uniqueExplorationAreas', accent: '#38bdf8', ringLabel: 'Area', goal: 'Discover 10 different areas.', visibility: 'hidden', mysteryGoal: 'A wider map archive unlock is waiting off the main shelf.' }),
+  createAchievementDefinition({ id: 'territory-builder', name: 'Territory Builder', category: 'Exploration', target: 15, metric: 'uniqueExplorationAreas', accent: '#0ea5e9', ringLabel: 'Area', goal: 'Discover a large spread of unique regions.' }),
+
+  createAchievementDefinition({ id: 'mix-it-up', name: 'Mix It Up', category: 'Route Variety', target: 3, metric: 'uniqueRouteStylesCompleted', accent: '#60a5fa', ringLabel: 'Style', goal: 'Complete 3 different route styles.' }),
+  createAchievementDefinition({ id: 'no-repeats', name: 'No Repeats', category: 'Route Variety', target: 5, metric: 'uniqueRoutesCompleted', accent: '#818cf8', ringLabel: 'Route', goal: 'Complete 5 unique routes.' }),
+  createAchievementDefinition({ id: 'collection-started', name: 'Collection Started', category: 'Route Variety', target: 5, metric: 'savedRoutes', accent: '#ec4899', ringLabel: 'Save', goal: 'Save 5 routes.' }),
+  createAchievementDefinition({ id: 'route-library', name: 'Route Library', category: 'Route Variety', target: 15, metric: 'savedRoutes', accent: '#a855f7', ringLabel: 'Save', goal: 'Save 15 routes.' }),
+  createAchievementDefinition({ id: 'curated-driver', name: 'Curated Driver', category: 'Route Variety', target: 10, metric: 'completedSavedOrPlannedRoutes', accent: '#c084fc', ringLabel: 'Curated', goal: 'Complete 10 different saved or planned routes.' }),
+
+  createAchievementDefinition({ id: 'long-run', name: 'Long Run', category: 'Long Drives', target: 25, metric: 'longestDriveMiles', accent: '#22d3ee', ringLabel: 'Miles', goal: 'Complete a drive over 25 miles.' }),
+  createAchievementDefinition({ id: 'distance-mood', name: 'Distance Mood', category: 'Long Drives', target: 50, metric: 'longestDriveMiles', accent: '#06b6d4', ringLabel: 'Miles', goal: 'Complete a drive over 50 miles.', visibility: 'hidden', mysteryGoal: 'A longer-distance mood unlock sits beyond the visible shelf.' }),
+  createAchievementDefinition({ id: 'highway-flow', name: 'Highway Flow', category: 'Long Drives', target: 75, metric: 'longestDriveMiles', accent: '#3b82f6', ringLabel: 'Miles', goal: 'Complete a drive over 75 miles.', visibility: 'hidden', mysteryGoal: 'A deeper long-drive milestone will reveal on a bigger run.' }),
+  createAchievementDefinition({ id: 'grand-route', name: 'Grand Route', category: 'Long Drives', target: 100, metric: 'longestDriveMiles', accent: '#6366f1', ringLabel: 'Miles', goal: 'Complete a drive over 100 miles.' }),
+
+  createAchievementDefinition({ id: 'sunrise-start', name: 'Sunrise Start', category: 'Time of Day', target: 1, metric: 'morningDrives', accent: '#f59e0b', ringLabel: 'Morning', goal: 'Complete a morning drive.' }),
+  createAchievementDefinition({ id: 'golden-hour', name: 'Golden Hour', category: 'Time of Day', target: 1, metric: 'goldenHourDrives', accent: '#f97316', ringLabel: 'Golden', goal: 'Complete a sunset drive.' }),
+  createAchievementDefinition({ id: 'after-dark', name: 'After Dark', category: 'Time of Day', target: 1, metric: 'nightDrives', accent: '#60a5fa', ringLabel: 'Night', goal: 'Complete a night drive.' }),
+  createAchievementDefinition({ id: 'midnight-motion', name: 'Midnight Motion', category: 'Time of Day', target: 1, metric: 'midnightDrives', accent: '#38bdf8', ringLabel: 'Late', goal: 'Complete a late-night drive.', visibility: 'hidden', mysteryGoal: 'A true after-hours unlock stays hidden until you earn it.' }),
+  createAchievementDefinition({ id: 'full-day-driver', name: 'Full Day Driver', category: 'Time of Day', target: 3, metric: 'fullDayCoverage', accent: '#a855f7', ringLabel: 'Dayparts', goal: 'Complete drives in morning, afternoon, and night.', visibility: 'hidden', mysteryGoal: 'One archive item only appears after you cover the full day.' }),
+
+  createAchievementDefinition({ id: 'hometown-loop', name: 'Hometown Loop', category: 'Local Loyalty', target: 3, metric: 'repeatRegionMaxCount', accent: '#22c55e', ringLabel: 'Local', goal: 'Repeat one local area multiple times.', visibility: 'hidden', mysteryGoal: 'A local loyalty badge unlocks once one region becomes familiar.' }),
+  createAchievementDefinition({ id: 'familiar-roads', name: 'Familiar Roads', category: 'Local Loyalty', target: 5, metric: 'repeatRegionMaxCount', accent: '#10b981', ringLabel: 'Local', goal: 'Complete 5 drives in your most active area.' }),
+  createAchievementDefinition({ id: 'local-legend', name: 'Local Legend', category: 'Local Loyalty', target: 10, metric: 'repeatRegionMaxCount', accent: '#14b8a6', ringLabel: 'Local', goal: 'Build deep activity in one region.' }),
+
+  createAchievementDefinition({ id: 'night-owl-hidden', name: 'Night Owl', category: 'Hidden Milestones', target: 3, metric: 'nightDrives', accent: '#60a5fa', ringLabel: 'Night', goal: 'Complete multiple drives after dark.', visibility: 'hidden', mysteryGoal: 'One hidden milestone only wakes up after enough night runs.' }),
+  createAchievementDefinition({ id: 'early-bird', name: 'Early Bird', category: 'Hidden Milestones', target: 3, metric: 'morningDrives', accent: '#f59e0b', ringLabel: 'Morning', goal: 'Complete multiple sunrise or early drives.', visibility: 'hidden', mysteryGoal: 'An early-start unlock is waiting before the roads fully wake up.' }),
+  createAchievementDefinition({ id: 'ghost-miles', name: 'Ghost Miles', category: 'Hidden Milestones', target: 1, metric: 'backgroundRecoveryDrives', accent: '#38bdf8', ringLabel: 'Bg', goal: 'Complete a background-tracked drive with the phone locked.', visibility: 'hidden', mysteryGoal: 'A background reliability unlock stays hidden until a real recovery drive lands.' }),
+  createAchievementDefinition({ id: 'locked-in', name: 'Locked In', category: 'Hidden Milestones', target: 3, metric: 'backgroundRecoveryDrives', accent: '#818cf8', ringLabel: 'Bg', goal: 'Complete several full drives while the app stays in background.', visibility: 'hidden', mysteryGoal: 'A deeper background tracking milestone reveals only after repeated trust.' }),
+  createAchievementDefinition({ id: 'scenic-streak-hidden', name: 'Scenic Streak', category: 'Hidden Milestones', target: 3, metric: 'scenicConsecutiveSessions', accent: '#fbbf24', ringLabel: 'Streak', goal: 'Complete scenic routes multiple sessions in a row.', visibility: 'hidden', mysteryGoal: 'A hidden scenic streak unlock waits for repeated scenic rhythm.' }),
+  createAchievementDefinition({ id: 'explorers-instinct', name: "Explorer's Instinct", category: 'Hidden Milestones', target: 4, metric: 'newAreaDriveCount', accent: '#22d3ee', ringLabel: 'Explore', goal: 'Complete several drives in previously unused areas.', visibility: 'hidden', mysteryGoal: 'A discovery-first milestone remains hidden until you keep expanding the map.' }),
+  createAchievementDefinition({ id: 'backroads-only', name: 'Backroads Only', category: 'Hidden Milestones', target: 3, metric: 'backroadsScenicDrives', accent: '#22c55e', ringLabel: 'Backroad', goal: 'Complete several scenic drives away from the performance routes.', visibility: 'hidden', mysteryGoal: 'One hidden milestone favors slower scenic backroads over obvious main lines.' }),
+  createAchievementDefinition({ id: 'cruise-control', name: 'Cruise Control', category: 'Hidden Milestones', target: 2, metric: 'smoothLongDrives', accent: '#06b6d4', ringLabel: 'Smooth', goal: 'Maintain a smooth long-drive profile across multiple sessions.', visibility: 'hidden', mysteryGoal: 'A premium smoothness unlock is buried deeper in telemetry history.' }),
+  createAchievementDefinition({ id: 'route-loyalist', name: 'Route Loyalist', category: 'Hidden Milestones', target: 4, metric: 'repeatFavoriteRouteMaxCount', accent: '#ec4899', ringLabel: 'Repeat', goal: 'Repeat the same favorite route many times.', visibility: 'hidden', mysteryGoal: 'A hidden loyalty badge appears after enough repeat runs on one route.' }),
+  createAchievementDefinition({ id: 'first-unlock', name: 'First Unlock', category: 'Hidden Milestones', target: 1, metric: 'hiddenCoreUnlocks', accent: '#a855f7', ringLabel: 'Hidden', goal: 'Earn your first hidden achievement.', visibility: 'hidden', mysteryGoal: 'The archive has a milestone for finding your first secret lane.' }),
+  createAchievementDefinition({ id: 'hidden-tier-i', name: 'Hidden Tier I', category: 'Hidden Milestones', target: 3, metric: 'hiddenCoreUnlocks', accent: '#8b5cf6', ringLabel: 'Hidden', goal: 'Earn 3 hidden achievements.', visibility: 'hidden', mysteryGoal: 'There are deeper hidden tiers once you uncover enough secrets.' }),
+  createAchievementDefinition({ id: 'hidden-tier-ii', name: 'Hidden Tier II', category: 'Hidden Milestones', target: 6, metric: 'hiddenCoreUnlocks', accent: '#7c3aed', ringLabel: 'Hidden', goal: 'Earn 6 hidden achievements.', visibility: 'hidden', mysteryGoal: 'The second secret tier is still out of sight.' }),
+  createAchievementDefinition({ id: 'hidden-tier-iii', name: 'Hidden Tier III', category: 'Hidden Milestones', target: 10, metric: 'hiddenCoreUnlocks', accent: '#6d28d9', ringLabel: 'Hidden', goal: 'Earn 10 hidden achievements.', visibility: 'hidden', mysteryGoal: 'The deepest hidden tier only reveals after major archive progress.' }),
+];
+
+export const VISIBLE_ACHIEVEMENT_DEFINITIONS = ACHIEVEMENT_DEFINITIONS.filter(
+  (definition) => definition.visibility !== 'hidden'
+);
+
+export const SECRET_ACHIEVEMENT_DEFINITIONS = ACHIEVEMENT_DEFINITIONS.filter(
+  (definition) => definition.visibility === 'hidden'
+);
+
+function buildRelativeDate(daysAgo, hour, minute) {
+  const date = new Date();
+  date.setHours(hour, minute, 0, 0);
+  date.setDate(date.getDate() - daysAgo);
+  return date.toISOString();
+}
+
+export function createDemoUserProgress() {
+  return {
+    drives: [
+      {
+        id: 'demo-1',
+        completedAt: buildRelativeDate(1, 7, 18),
+        miles: 42.2,
+        minutes: 72,
+        timeOfDay: 'Sunrise',
+        routeId: 'napa',
+      },
+      {
+        id: 'demo-2',
+        completedAt: buildRelativeDate(2, 20, 12),
+        miles: 27.6,
+        minutes: 49,
+        timeOfDay: 'Night',
+        routeId: 'bodega',
+      },
+      {
+        id: 'demo-3',
+        completedAt: buildRelativeDate(4, 10, 2),
+        miles: 33.4,
+        minutes: 56,
+        timeOfDay: 'Day',
+        routeId: 'marin',
+      },
+      {
+        id: 'demo-4',
+        completedAt: buildRelativeDate(6, 7, 4),
+        miles: 24.8,
+        minutes: 43,
+        timeOfDay: 'Sunrise',
+        routeId: 'sonoma',
+      },
+      {
+        id: 'demo-5',
+        completedAt: buildRelativeDate(8, 18, 28),
+        miles: 38.6,
+        minutes: 64,
+        timeOfDay: 'Golden Hour',
+        routeId: 'napa',
+      },
+    ],
+    favoriteRouteIds: ['napa', 'bodega'],
+    savedRouteIds: ['napa', 'marin', 'bodega', 'mttam'],
+    recentlyViewedRouteIds: ['mttam', 'marin', 'napa', 'bodega'],
+    recentStartupRouteIds: ['bodega', 'napa', 'mttam', 'marin'],
+    plannedRouteIds: ['marin', 'napa', 'bodega', 'mttam', 'berryessa'],
+    recentDestinationEntries: [
+      {
+        id: 'demo-destination-1',
+        name: 'Point Reyes Station',
+        subtitle: 'Marin County, California',
+        category: 'Destination',
+        accent: '#60a5fa',
+        routeId: 'marin',
+        coordinate: { latitude: 38.0691, longitude: -122.8069 },
+        selectedAt: buildRelativeDate(1, 8, 12),
+      },
+      {
+        id: 'demo-destination-2',
+        name: 'Bodega Bay',
+        subtitle: 'Sonoma Coast, California',
+        category: 'Destination',
+        accent: '#60a5fa',
+        routeId: 'bodega',
+        coordinate: { latitude: 38.3332, longitude: -123.0481 },
+        selectedAt: buildRelativeDate(3, 18, 2),
+      },
+    ],
+  };
+}
